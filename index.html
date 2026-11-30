@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DATA OFF WORLD 🌍</title>
+<meta name="theme-color" content="#00A651">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#E8F5E9;padding-bottom:80px}
+.top{background:#00A651;color:#fff;padding:18px 16px 22px;border-radius:0 0 28px 28px;text-align:center;position:sticky;top:0;z-index:10}
+.top h1{font-size:24px}
+.top p{font-size:12px;opacity:.9;margin-top:2px}
+.card{background:#fff;margin:14px;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.toggle-big{background:#00A651;border:4px solid #FFD600;border-radius:20px;padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;color:#fff}
+.toggle-big.off{background:#666;border-color:#ccc}
+.switch{width:62px;height:34px;background:#fff;border-radius:30px;position:relative;flex-shrink:0}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:28px;height:28px;background:#00A651;border-radius:50%;transition:.3s}
+.toggle-big.off .switch::after{left:31px;background:#888}
+.toggle-big b{font-size:22px}
+.toggle-big span{font-size:13px}
+.rule{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+.rule:last-child{border:none}
+.icon{width:48px;height:48px;background:#00A651;color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.badge{background:#FFD600;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:900}
+.badge.off{background:#ddd}
+h2{font-size:19px;margin:6px 0 10px}
+.plans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.plan{background:#FFD600;border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;border:3px solid transparent}
+.plan.sel{border-color:#00A651;background:#00A651;color:#fff}
+.plan b{font-size:19px}
+.pay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pay div{border:2px solid #eee;border-radius:12px;padding:12px 4px;text-align:center;font-weight:bold;font-size:13px;cursor:pointer}
+.pay div.sel{border-color:#00A651;background:#E8F5E9}
+button{width:100%;background:#00A651;color:#fff;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;margin-top:10px}
+button.yellow{background:#FFD600;color:#111}
+input,select{width:100%;padding:14px;border:2px solid #ddd;border-radius:12px;margin-top:8px;font-size:15px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#E8F5E9;border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:24px;color:#00A651;display:block}
+.bar{height:14px;background:#eee;border-radius:10px;margin:6px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:#00A651}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 14px;border-top:1px solid #ddd;z-index:20}
+.nav div{text-align:center;font-size:12px;cursor:pointer;color:#888}
+.nav div.active{color:#00A651;font-weight:900}
+.screen{display:none}
+.screen.active{display:block}
+.center{text-align:center}
+.lock{background:#FFF8DC;border:2px solid #FFD600;border-radius:16px;padding:18px;text-align:center}
+.pin-dots{font-size:32px;letter-spacing:12px;margin:12px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="top"><h1>DATA OFF WORLD 🌍</h1><p>SALVA MEGAS ✅ SALVA DINHEIRO ✅ MOÇAMBIQUE PARA O MUNDO 🇲🇿</p></div>
+<div id="s-inicio" class="screen active">
+<div class="card"><div id="toggleBtn" class="toggle-big" onclick="toggleData()"><div class="switch"></div><div><b>LIGAR / DESLIGAR</b><br><span id="toggleTxt">dados móveis - LIGADO</span></div></div><p style="text-align:center;font-size:13px;margin-top:10px" id="trialTxt">🎁 Tens <b>3 dias grátis</b> - Dia 1 de 3</p></div>
+<div class="card"><h2>Regras Automáticas</h2><div class="rule"><div class="icon">🕐</div><div style="flex:1"><b>15 min sem mexer</b><br><small>fecha dados</small></div><span class="badge" onclick="this.classList.toggle('off');this.textContent=this.classList.contains('off')?'OFF':'ATIVA'">ATIVA</span></div><div class="rule"><div class="icon">💬</div><div style="flex:1"><b>1h WhatsApp • Facebook • TikTok • Instagram • YouTube sem mexer</b><br><small>fecha dados</small></div><span class="badge" onclick="this.classList.toggle('off');this.textContent=this.classList.contains('off')?'OFF':'ATIVA'">ATIVA</span></div><div class="rule"><div class="icon">📱</div><div style="flex:1"><b>Tela apagada 10 min</b><br><small>fecha dados</small></div><span class="badge" onclick="this.classList.toggle('off');this.textContent=this.classList.contains('off')?'OFF':'ATIVA'">ATIVA</span></div></div>
+<div class="card"><h2>Planos de Dados</h2><div class="plans"><div class="plan" onclick="selectPlan(this,'Diário',10)"><small>Diário</small><br><b>10 MT</b><br><small>por dia</small></div><div class="plan sel" onclick="selectPlan(this,'Semanal',60)"><small>Semanal</small><br><b>60 MT</b><br><small>por semana</small></div><div class="plan" onclick="selectPlan(this,'Mensal',175)"><small>Mensal</small><br><b>175 MT</b><br><small>por mês</small></div></div></div>
+<div class="card"><h2 style="text-align:center">Pagamento</h2><div class="pay"><div onclick="selPay(this,'M-Pesa')">🅿️ M-Pesa</div><div onclick="selPay(this,'e-Mola')">e-Mola</div><div onclick="selPay(this,'Cartão Débito')">💳 Cartão Débito</div></div><button onclick="goPremium()">VER PREMIUM →</button></div></div>
+<div id="s-estat" class="screen"><div class="card"><h2>📊 Estatísticas</h2><div class="stat-grid"><div class="stat"><b id="megas">1.2 GB</b><small>Megas poupados</small></div><div class="stat"><b>145 MT</b><small>Dinheiro poupado</small></div></div><p style="margin-top:14px"><b>Esta semana</b></p><small>Seg</small><div class="bar"><i style="width:30%"></i></div><small>Ter</small><div class="bar"><i style="width:55%"></i></div><small>Qua</small><div class="bar"><i style="width:80%"></i></div><small>Hoje</small><div class="bar"><i style="width:45%"></i></div></div><div class="card"><h2>Qual app come mais?</h2><p>📹 TikTok - 420 MB <div class="bar"><i style="width:85%"></i></div></p><p>▶️ YouTube - 310 MB <div class="bar"><i style="width:62%"></i></div></p><p>📘 Facebook - 180 MB <div class="bar"><i style="width:36%"></i></div></p><p>💬 WhatsApp - 95 MB <div class="bar"><i style="width:19%"></i></div></p></div></div>
+<div id="s-planos" class="screen"><div class="card center"><h2>Escolhe o teu plano Premium</h2><p>Desbloqueia todas as funcionalidades</p></div><div class="card" onclick="choose(10,'Diário')"><b>Diário • 10 MT</b><br><small>Acesso por 24 horas</small><br><small>$0.15</small></div><div class="card" onclick="choose(60,'Semanal')"><b>Semanal • 60 MT</b><br><small>Acesso por 7 dias</small><br><small>$1</small></div><div class="card" style="border:2px solid #00A651" onclick="choose(175,'Mensal')"><b>Mensal • 175 MT ✅ MAIS POPULAR</b><br><small>Acesso por 30 dias</small><br><small>$2.70</small></div><div class="card"><button onclick="goPremium()">Continuar para pagamento →</button></div></div>
+<div id="s-config" class="screen"><div class="card"><h2>⚙️ Configurações</h2><p>👤 Conta<br><small>CEO - Moçambique</small></p><hr><br><p>📏 Regras<br><small>Editar regras automáticas</small></p><hr><br><p>🌐 Idioma<br><select><option>Português - Moçambique</option><option>English</option></select></p><br><p>💳 Pagamento<br><small>M-Pesa, e-Mola, Cartão</small></p><hr><br><p>❓ Ajuda<br><small>Fala connosco no WhatsApp</small></p></div><div class="card center"><small>DATA OFF WORLD v1.0<br>Feito em Moçambique 🇲🇿 para o Mundo 🌍</small></div></div>
+<div id="s-premium" class="screen"><div class="card"><div class="lock"><div style="font-size:40px">🔒</div><h2>Os teus dias grátis acabaram</h2><p>O período de 3 dias grátis terminou.<br>Para continuar a usar o Data Off World, ativa o plano Premium.</p><p style="margin-top:10px"><b>Plano escolhido: <span id="premiumPlan">Mensal - 175 MT</span></b></p><button class="yellow" onclick="goPay()">→ CONTINUAR</button></div></div></div>
+<div id="s-pay" class="screen"><div class="card"><h2>Método de Pagamento</h2><p>Escolhe como pretendes pagar:</p><div class="pay" style="margin-top:10px"><div id="p-mpesa" class="sel" onclick="setMethod('M-Pesa')">M-Pesa<br><small>Vodacom</small></div><div onclick="setMethod('e-Mola')">e-Mola<br><small>Movitel</small></div><div onclick="setMethod('Cartão Débito')">💳 Cartão Débito</div></div><label>Digita o teu número <span id="methodLabel">M-Pesa</span></label><input id="phone" placeholder="+258 84 123 4567" value="+258 84 "><button onclick="goConfirm()">Continuar →</button></div></div>
+<div id="s-confirm" class="screen"><div class="card center"><h2>Digita o teu PIN <span id="confirmMethod">M-Pesa</span></h2><div class="pin-dots">••••</div><input id="pinInput" type="password" maxlength="4" placeholder="****" style="text-align:center;font-size:22px;letter-spacing:10px"><div style="background:#FFD600;padding:14px;border-radius:12px;margin-top:12px;font-weight:bold">Estás a pagar <span id="confirmPrice">175 MT</span> para<br>App Data Off World • Plano <span id="confirmPlan">Mensal</span></div><p>Total a pagar: <b id="confirmTotal">175 MT</b></p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button style="background:#fff;color:#00A651;border:2px solid #00A651" onclick="show('s-pay')">2 Voltar</button><button onclick="processPay()">1 Confirmar</button></div></div></div>
+<div id="s-done" class="screen"><div class="card center"><div id="processing">⏳ Processando...<br><small>A confirmar o pagamento. Aguarda...</small></div><div id="doneBox" class="hidden"><div style="background:#00A651;color:#fff;padding:12px;border-radius:12px">✅ Pagamento concluído!</div><div style="background:#00A651;color:#fff;margin-top:12px;padding:16px;border-radius:16px"><b>Data Off World — Premium Ativo</b><br><span style="background:#FFD600;color:#111;padding:3px 10px;border-radius:8px;font-size:12px">MENSAL • ACTIVO</span></div><p style="margin-top:12px;text-align:left">✅ Bloqueio de dados ativo<br>✅ Monitoramento em tempo real<br>✅ Estatísticas de economia 😊</p><p><b>Bem-vindo de volta! O app está agora totalmente aberto e protegido.</b></p><button onclick="show('s-inicio');document.getElementById('trialTxt').innerHTML='✅ <b>PREMIUM ACTIVO</b> - Tudo Aberto!'">VOLTAR AO INÍCIO →</button></div></div></div>
+<div class="nav"><div class="active" onclick="show('s-inicio',this)">🏠<br>Início</div><div onclick="show('s-estat',this)">🕐<br>Estatísticas</div><div onclick="show('s-planos',this)">📋<br>Planos</div><div onclick="show('s-config',this)">⚙️<br>Configurações</div></div>
+<script>
+let isOn=true, price=175, planName='Mensal', method='M-Pesa';
+function show(id,el){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(el){document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));el.classList.add('active')}window.scrollTo(0,0)}
+function toggleData(){isOn=!isOn;let btn=document.getElementById('toggleBtn');btn.classList.toggle('off',!isOn);document.getElementById('toggleTxt').textContent=isOn?'dados móveis - LIGADO':'dados móveis - DESLIGADO ⛔';document.getElementById('megas').textContent=isOn?'1.2 GB':'1.4 GB'}
+function selectPlan(el,n,p){document.querySelectorAll('.plan').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');choose(p,n)}
+function choose(p,n){price=p;planName=n;document.getElementById('premiumPlan').textContent=n+' - '+p+' MT';document.getElementById('confirmPrice').textContent=p+' MT';document.getElementById('confirmTotal').textContent=p+' MT';document.getElementById('confirmPlan').textContent=n}
+function selPay(el,m){document.querySelectorAll('.pay div').forEach(d=>d.classList.remove('sel'));el.classList.add('sel');setMethod(m)}
+function setMethod(m){method=m;document.getElementById('methodLabel').textContent=m;document.getElementById('confirmMethod').textContent=m}
+function goPremium(){show('s-premium')}
+function goPay(){show('s-pay')}
+function goConfirm(){if(document.getElementById('phone').value.length<9){alert('Digita o teu número primeiro! Ex: +258 84 123 4567');return}show('s-confirm')}
+function processPay(){let pin=document.getElementById('pinInput').value;if(pin.length<4){alert('Digita o PIN de 4 dígitos');return}show('s-done');document.getElementById('processing').classList.remove('hidden');document.getElementById('doneBox').classList.add('hidden');setTimeout(()=>{document.getElementById('processing').classList.add('hidden');document.getElementById('doneBox').classList.remove('hidden')},2000)}
+</script>
+</body>
+  </html>
