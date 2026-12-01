@@ -6,83 +6,82 @@
 <title>DATA OFF WORLD</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0b1220;color:#fff;padding:16px}
-.card{background:#151f36;border-radius:18px;padding:16px;margin-bottom:14px}
-.row{display:flex;justify-content:space-between;align-items:center}
-.switch{width:58px;height:30px;background:#333;border-radius:20px;position:relative;cursor:pointer}
-.switch.on{background:#22c55e}
-.knob{width:26px;height:26px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px}
-.switch.on .knob{left:30px}
-.badge{background:#facc15;color:#111;padding:6px 10px;border-radius:20px;font-weight:bold;font-size:12px}
-button{width:100%;padding:14px;border:0;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
-.btn-green{background:#22c55e;color:#fff}
-.btn-dark{background:#1e293b;color:#fff;border:1px solid #334155}
+body{margin:0;background:#e8f5e9;padding-bottom:90px;color:#111}
+.header{background:#16a34a;color:#fff;padding:20px 16px 22px;border-radius:0 0 28px 28px;text-align:center}
+.header h1{margin:0;font-size:28px}
+.header p{margin:4px 0 0;font-size:13px}
+.card{background:#fff;border-radius:20px;padding:16px;margin:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.toggleBox{background:#6b7280;border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;color:#fff}
+.toggleBox.on{background:#16a34a}
+.switch{width:80px;height:38px;background:#fff;border-radius:30px;position:relative;cursor:pointer;flex-shrink:0}
+.knob{width:32px;height:32px;background:#9ca3af;border-radius:50%;position:absolute;top:3px;left:3px}
+.switch.on .knob{left:45px;background:#16a34a}
+.rule{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f1f5f9}
+.icon{width:56px;height:56px;background:#16a34a;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.offBtn{margin-left:auto;background:#e5e7eb;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer;border:0}
+.offBtn.on{background:#16a34a;color:#fff}
+.plans{display:flex;gap:10px}
+.plan{flex:1;border-radius:14px;padding:14px 6px;text-align:center;cursor:pointer;font-weight:bold}
+.plan.y{background:#facc15}
+.plan.g{background:#16a34a;color:#fff}
+.plan.sel{outline:3px solid #111}
+.pays{display:flex;gap:8px}
+.pay{flex:1;border:1px solid #e5e7eb;border-radius:12px;padding:12px 4px;text-align:center;cursor:pointer;font-weight:bold;font-size:13px}
+.pay.sel{background:#fef9c3;border-color:#facc15}
+button{width:100%;padding:15px;border:0;border-radius:14px;font-weight:bold;font-size:16px;cursor:pointer}
+.btn-green{background:#16a34a;color:#fff}
 .btn-yellow{background:#facc15;color:#111}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:#fff;margin-top:8px}
-.plan{border:2px solid #26314d;border-radius:14px;padding:12px;margin-top:10px;cursor:pointer}
-.plan.sel{border-color:#22c55e;background:#12281a}
-.pay{border:2px solid #26314d;border-radius:12px;padding:12px;margin-top:8px;cursor:pointer}
-.pay.sel{border-color:#facc15;background:#2a230a}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #cbd5e1;margin-top:8px}
 .hidden{display:none}
-#lock{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99;display:none;overflow:auto;padding:16px}
-.small{color:#9aa8c7;font-size:13px;line-height:1.5}
+#lock{position:fixed;inset:0;background:#0b1220;color:#fff;z-index:99;display:none;overflow:auto;padding:16px}
+.small{color:#64748b;font-size:13px;line-height:1.5}
 .center{text-align:center}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #e5e7eb;z-index:50}
+.nav div{text-align:center;font-size:13px;cursor:pointer;color:#64748b}
+.nav .act{color:#16a34a;font-weight:bold}
+.page{display:none}
+.page.act{display:block}
 </style>
 </head>
 <body>
-<div class="card">
-<div class="row"><div><h1>DATA OFF WORLD 🌍</h1><div class="small">Controlo inteligente de dados</div></div><span class="badge" id="trialBadge">...</span></div>
-<p class="small" id="trialText"></p>
-<div class="row"><b>Internet</b><div class="switch on" id="mainSwitch" onclick="toggleMain()"><div class="knob"></div></div></div>
-<p class="small" id="statusText"></p>
+<div class="header"><h1>DATA OFF WORLD 🌍</h1><p>SALVA MEGAS ✅ SALVA DINHEIRO ✅ MOÇAMBIQUE PARA O MUNDO 🇲🇿</p><p id="trialBadge" style="background:#facc15;color:#111;display:inline-block;padding:6px 12px;border-radius:20px;font-weight:bold;margin-top:10px">🎁 Tens 3 dias grátis - Dia 1 de 3</p></div>
+
+<div id="page-home" class="page act">
+<div class="card"><div class="toggleBox" id="mainBox"><div class="switch on" id="mainSwitch" onclick="toggleMain()"><div class="knob"></div></div><div><div style="font-size:26px;font-weight:bold;line-height:1">LIGAR /<br>DESLIGAR</div><div id="statusText" style="font-size:13px;margin-top:4px">dados móveis - DESLIGADO ⛔</div></div></div></div>
+<div class="card"><h2 style="margin:0 0 6px">Regras Automáticas</h2>
+<div class="rule"><div class="icon">🕐</div><div><b>15 min sem mexer</b><div class="small">fecha dados</div></div><button class="offBtn" onclick="toggleBtn(this)">OFF</button></div>
+<div class="rule"><div class="icon">💬</div><div><b>1h WhatsApp • Facebook • TikTok • Instagram • YouTube sem mexer</b><div class="small">fecha dados</div></div><button class="offBtn" onclick="toggleBtn(this)">OFF</button></div>
+<div class="rule" style="border:0"><div class="icon">📱</div><div><b>Tela apagada 10 min</b><div class="small">fecha dados</div></div><button class="offBtn" onclick="toggleBtn(this)">OFF</button></div>
 </div>
-<div class="card"><h3>⏱️ Regras Automáticas</h3>
-<label><input type="checkbox" checked> Bloquear dados às 22:00</label><br><br>
-<label><input type="checkbox" checked> Ligar dados às 06:00</label><br><br>
-<button class="btn-dark" onclick="alert('Regras guardadas!')">Guardar Regras</button></div>
-<div class="card"><h3>💰 Pacotes</h3><div id="plans"></div></div>
-<div class="card center"><button class="btn-yellow" onclick="showLock(true)">Ver Pacotes / Pagar</button>
-<button class="btn-dark" onclick="resetTrial()">Reiniciar Teste</button></div>
-<div id="lock">
-<div class="card center"><h1>🔒 Período Grátis Terminou</h1><p class="small">Escolhe um pacote para continuar.</p></div>
-<div class="card"><h3>1️⃣ Escolhe Pacote</h3><div id="lockPlans"></div></div>
-<div class="card"><h3>2️⃣ Método de Pagamento</h3>
-<div class="pay" onclick="selectPay('M-Pesa',this)"><b>📱 M-Pesa - Vodacom</b></div>
-<div class="pay" onclick="selectPay('e-Mola',this)"><b>📱 e-Mola - Movitel</b></div>
-<div class="pay" onclick="selectPay('Cartao',this)"><b>💳 Cartão - Visa</b></div>
-<div id="phoneBox" class="hidden"><input id="phone" placeholder="Numero Ex: 841234567"></div>
-<p class="small" id="paySummary"></p>
-<button class="btn-green" onclick="payNow()">💳 PAGAR AGORA</button></div>
+<div class="card"><h2 style="margin:0 0 12px">Planos de Dados</h2><div class="plans"><div class="plan y" onclick="choosePlan('day',this)">Diário<br><span style="font-size:22px">10 MT</span><br><span style="font-weight:normal;font-size:12px">por dia</span></div><div class="plan g sel" onclick="choosePlan('week',this)">Semanal<br><span style="font-size:22px">60 MT</span><br><span style="font-weight:normal;font-size:12px">por semana</span></div><div class="plan y" onclick="choosePlan('month',this)">Mensal<br><span style="font-size:22px">175 MT</span><br><span style="font-weight:normal;font-size:12px">por mês</span></div></div></div>
+<div class="card"><h2 class="center" style="margin:0 0 12px">Pagamento</h2><div class="pays"><div class="pay" onclick="selectPay('M-Pesa',this)">🅿️ M-Pesa</div><div class="pay" onclick="selectPay('e-Mola',this)">e-Mola</div><div class="pay" onclick="selectPay('Cartao',this)">💳 Cartão Débito</div></div><p class="small center" id="paySummary"></p><button class="btn-green" onclick="showLock(true)">VER PREMIUM →</button></div>
 </div>
+
+<div id="page-stats" class="page"><div class="card"><h2>Estatísticas</h2><p>Hoje: 0.00 GB<br>Este mês: 0.00 GB<br>Poupado: 0 MB</p></div></div>
+<div id="page-plans" class="page"><div class="card"><h2>Planos</h2><p class="small">Escolhe na página inicial ou aqui.</p><button class="btn-green" onclick="showLock(true)">Ver Planos / Pagar</button></div></div>
+<div id="page-config" class="page"><div class="card"><h2>Configurações</h2><p class="small">Notificações, idioma, conta.</p><button class="btn-yellow" onclick="resetTrial()">Reiniciar Teste 3 Dias</button></div></div>
+
+<div class="nav"><div class="act" onclick="go('home',this)">🏠<br>Início</div><div onclick="go('stats',this)">🕐<br>Estatísticas</div><div onclick="go('plans',this)">📋<br>Planos</div><div onclick="go('config',this)">⚙️<br>Configurações</div></div>
+
+<div id="lock"><div class="card" style="margin:0;color:#111"><h2 class="center">🔒 Período Grátis Terminou</h2><p class="small center">Escolhe pacote para continuar.</p></div><div class="card" style="margin:14px 0;color:#111"><h3>1️⃣ Pacote</h3><p id="lockPlanText"></p></div><div class="card" style="margin:0;color:#111"><h3>2️⃣ Pagamento</h3><div class="pays"><div class="pay" onclick="selectPay('M-Pesa',this)">M-Pesa</div><div class="pay" onclick="selectPay('e-Mola',this)">e-Mola</div><div class="pay" onclick="selectPay('Cartao',this)">Cartão</div></div><div id="phoneBox" class="hidden"><input id="phone" placeholder="Numero Ex: 841234567"></div><p class="small" id="paySummary2"></p><button class="btn-green" onclick="payNow()">💳 PAGAR AGORA</button><button class="btn-yellow" style="margin-top:8px" onclick="if(!isLocked())document.getElementById('lock').style.display='none'">Fechar</button></div></div>
+
 <script>
-const PLANS=[{id:'day',name:'Diario',price:10,desc:'1 Dia',days:1},{id:'week',name:'Semanal',price:60,desc:'7 Dias',days:7},{id:'month',name:'Mensal',price:175,desc:'30 Dias',days:30}];
-let selectedPlan=PLANS[1],selectedPay='';
-let trialStart=localStorage.getItem('dow_trial_start');
-if(!trialStart){trialStart=Date.now();localStorage.setItem('dow_trial_start',trialStart);}
-let paidUntil=parseInt(localStorage.getItem('dow_paid_until')||'0');
-let mainOn=localStorage.getItem('dow_on')!=='false';
-function renderPlans(){let a='',b='';PLANS.forEach(p=>{let c=selectedPlan.id===p.id?'plan sel':'plan';let h=`<div class="${c}" onclick="choosePlan('${p.id}')"><div class="row"><b>${p.name}</b><b>${p.price} MT</b></div><div class="small">${p.desc}</div></div>`;a+=h;b+=h;});document.getElementById('plans').innerHTML=a;document.getElementById('lockPlans').innerHTML=b;updateSummary();}
-function choosePlan(id){selectedPlan=PLANS.find(p=>p.id===id);renderPlans();}
+const PLANS={day:{name:'Diario',price:10,days:1},week:{name:'Semanal',price:60,days:7},month:{name:'Mensal',price:175,days:30}};
+let selectedPlan='week',selectedPay='';
+let trialStart=localStorage.getItem('dow_trial_start');if(!trialStart){trialStart=Date.now();localStorage.setItem('dow_trial_start',trialStart);}
+let paidUntil=parseInt(localStorage.getItem('dow_paid_until')||'0');let mainOn=localStorage.getItem('dow_on')!=='false';
+function go(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('act'));document.getElementById('page-'+p).classList.add('act');document.querySelectorAll('.nav div').forEach(x=>x.classList.remove('act'));el.classList.add('act');}
+function toggleBtn(b){let on=b.innerText==='OFF';b.innerText=on?'ON':'OFF';b.classList.toggle('on',on);}
+function choosePlan(id,el){selectedPlan=id;document.querySelectorAll('.plan').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');updateSummary();}
 function selectPay(n,el){selectedPay=n;document.querySelectorAll('.pay').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');document.getElementById('phoneBox').classList.remove('hidden');updateSummary();}
-function updateSummary(){document.getElementById('paySummary').innerHTML=`Vais pagar <b>${selectedPlan.price} MT</b> - ${selectedPlan.name} com <b>${selectedPay||'escolhe metodo'}</b>`;}
-function isTrial(){return Date.now()<parseInt(trialStart)+3*24*60*60*1000;}
-function isPaid(){return Date.now()<paidUntil;}
-function isLocked(){return !isTrial()&&!isPaid();}
-function updateUI(){
-let sw=document.getElementById('mainSwitch');sw.className='switch '+(mainOn?'on':'');
-document.getElementById('statusText').innerHTML=!mainOn?'Internet desligada':isLocked()?'🔒 Bloqueado - Paga para desbloquear':'✅ Internet ligada';
-let badge=document.getElementById('trialBadge'),txt=document.getElementById('trialText');
-if(isPaid()){let l=Math.ceil((paidUntil-Date.now())/86400000);badge.innerText='PAGO '+l+' DIA(S)';badge.style.background='#22c55e';txt.innerHTML='Pacote ativo por mais '+l+' dia(s)';}
-else if(isTrial()){let m=parseInt(trialStart)+3*24*60*60*1000-Date.now();let d=Math.floor(m/86400000),h=Math.floor(m%86400000/3600000);badge.innerText='GRATIS '+d+'D '+h+'H';txt.innerHTML='Periodo gratis 3 dias. Falta '+d+' dias, '+h+'h. Depois tranca.';}
-else{badge.innerText='BLOQUEADO';badge.style.background='#ef4444';txt.innerHTML='Periodo gratis terminou. Escolhe pacote.';}
-document.getElementById('lock').style.display=isLocked()?'block':'none';
-if(isLocked()){mainOn=false;sw.className='switch';}
-}
+function updateSummary(){let p=PLANS[selectedPlan];let t=`Vais pagar <b>${p.price} MT</b> - ${p.name} com <b>${selectedPay||'escolhe metodo'}</b>`;document.getElementById('paySummary').innerHTML=t;document.getElementById('paySummary2').innerHTML=t;document.getElementById('lockPlanText').innerHTML=`<b>${p.name} - ${p.price} MT</b>`;}
+function isTrial(){return Date.now()<parseInt(trialStart)+3*24*60*60*1000;}function isPaid(){return Date.now()<paidUntil;}function isLocked(){return !isTrial()&&!isPaid();}
+function updateUI(){let sw=document.getElementById('mainSwitch');sw.className='switch '+(mainOn?'on':'');document.getElementById('mainBox').className='toggleBox '+(mainOn?'on':'');document.getElementById('statusText').innerText=mainOn?'dados móveis - LIGADO ✅':isLocked()?'🔒 Bloqueado - Paga':'dados móveis - DESLIGADO ⛔';let b=document.getElementById('trialBadge');if(isPaid()){let l=Math.ceil((paidUntil-Date.now())/86400000);b.innerText='✅ PAGO '+l+' DIA(S) - '+PLANS[selectedPlan].name;}else if(isTrial()){let m=parseInt(trialStart)+3*24*60*60*1000-Date.now();let d=Math.floor(m/86400000),h=Math.floor(m%86400000/3600000);let dia=3-d;if(dia<1)dia=1;b.innerText=`🎁 Tens 3 dias grátis - Dia ${dia} de 3 - Falta ${d}D ${h}H`;}else{b.innerText='🔒 BLOQUEADO - Paga para continuar';}document.getElementById('lock').style.display=isLocked()?'block':'none';if(isLocked()){mainOn=false;sw.className='switch';document.getElementById('mainBox').className='toggleBox';}}
 function showLock(f){if(isLocked()||f)document.getElementById('lock').style.display='block';}
 function toggleMain(){if(isLocked()){showLock(true);alert('App bloqueada! Paga um pacote.');return;}mainOn=!mainOn;localStorage.setItem('dow_on',mainOn);updateUI();}
-function payNow(){if(!selectedPay){alert('Escolhe metodo: M-Pesa, e-Mola ou Cartao');return;}let ph=document.getElementById('phone').value.trim();if(ph.length<7){alert('Escreve o teu numero');return;}let code=prompt('Codigo enviado para '+ph+'. Escreve 1234 para teste:');if(code!=='1234'){alert('Codigo errado. Usa 1234');return;}paidUntil=Date.now()+selectedPlan.days*24*60*60*1000;localStorage.setItem('dow_paid_until',paidUntil);localStorage.setItem('dow_plan',selectedPlan.name);mainOn=true;localStorage.setItem('dow_on','true');alert('PAGAMENTO CONFIRMADO! '+selectedPlan.name+' '+selectedPlan.price+' MT via '+selectedPay);renderPlans();updateUI();}
+function payNow(){if(!selectedPay){alert('Escolhe M-Pesa, e-Mola ou Cartao');return;}let ph=document.getElementById('phone').value.trim();if(ph.length<7){alert('Escreve o teu numero');return;}let code=prompt('Codigo enviado para '+ph+'. Escreve 1234 para teste:');if(code!=='1234'){alert('Codigo errado. Usa 1234');return;}paidUntil=Date.now()+PLANS[selectedPlan].days*24*60*60*1000;localStorage.setItem('dow_paid_until',paidUntil);mainOn=true;localStorage.setItem('dow_on','true');alert('PAGAMENTO CONFIRMADO! '+PLANS[selectedPlan].name+' '+PLANS[selectedPlan].price+' MT via '+selectedPay);updateUI();}
 function resetTrial(){if(confirm('Reiniciar teste?')){localStorage.removeItem('dow_trial_start');localStorage.removeItem('dow_paid_until');location.reload();}}
-renderPlans();updateUI();setInterval(updateUI,1000);
+updateSummary();updateUI();setInterval(updateUI,1000);
 </script>
 </body>
-</html>
+  </html>
